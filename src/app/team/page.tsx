@@ -3,6 +3,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowLeft, Users, Target, Heart, Award } from 'lucide-react'
 import { getTeam } from '@/lib/content/team'
+import styles from './roster.module.css'
 
 export const revalidate = 300
 
@@ -80,38 +81,22 @@ export default async function TeamPage() {
           {/* 選手紹介 */}
           <div className="mb-12">
             <h3 className="font-garamond font-bold text-xl text-yellow-400 mb-6 text-center">Players</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
               {[...players]
-                .sort((a, b) => {
-                  const an = a.number === 0 ? 9999 : a.number
-                  const bn = b.number === 0 ? 9999 : b.number
-                  return an - bn
-                })
+                .sort((a, b) => (a.number || Infinity) - (b.number || Infinity))
                 .map((member) => (
-                <div key={member.id} className="bg-gray-900/50 rounded-xl border border-yellow-400/20 overflow-hidden hover:border-yellow-400/40 transition-all duration-300 transform hover:scale-105">
-                  <div className="aspect-square bg-gray-800 flex items-center justify-center relative">
-                    {member.photo ? (
-                      <Image
-                        src={member.photo}
-                        alt={member.name}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                    ) : (
-                      <div className="text-center">
-                        <div className="w-20 h-20 bg-yellow-400/20 rounded-full flex items-center justify-center mx-auto mb-2">
-                          <span className="text-2xl font-bold text-yellow-400">{member.number === 0 ? '—' : `#${member.number}`}</span>
-                        </div>
-                        <p className="text-gray-400 text-sm">Photo Coming Soon</p>
-                      </div>
-                    )}
+                <article key={member.id} className="overflow-hidden rounded-md border border-[#37352e] bg-[#111211]">
+                  <div className={styles.kitPanel}>
+                    <div className={styles.jersey}>
+                      <Image src="/logo-gens-final.svg" alt="" width={30} height={30} className={styles.badge} />
+                      {member.number > 0 && <span className={styles.number}><span className="sr-only">背番号 </span>{member.number}</span>}
+                    </div>
                   </div>
-                  <div className="p-4">
-                    <h4 className="font-bold text-lg text-white mb-1">{member.name}</h4>
-                    <p className="text-yellow-400 text-sm">{member.position} {member.number === 0 ? '#—' : `#${member.number}`}</p>
+                  <div className="border-t border-[#302e28] px-3 py-3 sm:px-5">
+                    <h4 className="break-words font-semibold text-stone-50">{member.name}</h4>
+                    <p className="mt-0.5 text-sm font-semibold text-amber-300">{member.position}</p>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           </div>
@@ -140,28 +125,11 @@ export default async function TeamPage() {
             <h3 className="font-garamond font-bold text-xl text-yellow-400 mb-6 text-center">Staff</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
               {staff.map((member) => (
-                <div key={member.id} className="bg-gray-900/50 rounded-xl border border-yellow-400/20 overflow-hidden hover:border-yellow-400/40 transition-all duration-300 transform hover:scale-105">
-                  <div className="aspect-square bg-gray-800 flex items-center justify-center relative">
-                    {member.photo ? (
-                      <Image
-                        src={member.photo}
-                        alt={member.name}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                    ) : (
-                      <div className="text-center">
-                        <div className="w-20 h-20 bg-yellow-400/20 rounded-full flex items-center justify-center mx-auto mb-2">
-                          <Users className="w-8 h-8 text-yellow-400" />
-                        </div>
-                        <p className="text-gray-400 text-sm">Photo Coming Soon</p>
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-4">
-                    <h4 className="font-bold text-lg text-white mb-1">{member.name}</h4>
-                    <p className="text-yellow-400 text-sm">{member.role}</p>
+                <div key={member.id} className="flex items-center gap-4 rounded-md border border-[#37352e] bg-[#111211] px-5 py-4">
+                  <Image src="/logo-gens-final.svg" alt="" width={48} height={48} className="h-12 w-12 object-cover" />
+                  <div>
+                    <h4 className="font-bold text-lg text-white">{member.name}</h4>
+                    <p className="text-amber-300 text-sm">{member.role}</p>
                   </div>
                 </div>
               ))}

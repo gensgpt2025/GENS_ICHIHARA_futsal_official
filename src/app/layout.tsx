@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono, Inter, EB_Garamond, Playfair_Display } from 'next/font/google'
+import { Geist, Geist_Mono, Inter, EB_Garamond } from 'next/font/google'
 import './globals.css'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
@@ -7,9 +7,8 @@ import MouseGlow from '@/components/MouseGlow'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] })
-const garamond = EB_Garamond({ variable: '--font-garamond', subsets: ['latin'], weight: ['400','500','600','700','800'] })
-const inter = Inter({ variable: '--font-inter', subsets: ['latin'], weight: ['300','400','500','600','700'] })
-const playfairDisplay = Playfair_Display({ variable: '--font-playfair', subsets: ['latin'], weight: ['400','500','600','700','800','900'] })
+const garamond = EB_Garamond({ variable: '--font-garamond', subsets: ['latin'] })
+const inter = Inter({ variable: '--font-inter', subsets: ['latin'] })
 
 export const metadata: Metadata = {
   title: 'GENS ICHIHARA - フットサル公式サイト',
@@ -33,7 +32,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ja">
-      <body className={`${geistSans.variable} ${geistMono.variable} ${garamond.variable} ${inter.variable} ${playfairDisplay.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} ${garamond.variable} ${inter.variable} antialiased`}>
         <MouseGlow />
         <Header />
         <main className="min-h-screen pt-16">{children}</main>

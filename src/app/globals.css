@@ -19,7 +19,6 @@
   --font-mono: var(--font-geist-mono);
   --font-garamond: var(--font-garamond);
   --font-inter: var(--font-inter);
-  --font-playfair: var(--font-playfair);
 }
 
 body {
@@ -36,10 +35,6 @@ body {
 
 .font-inter {
   font-family: var(--font-inter), sans-serif;
-}
-
-.font-playfair {
-  font-family: var(--font-playfair), serif;
 }
 
 .neon-glow {

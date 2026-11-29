@@ -74,7 +74,7 @@ const Footer = () => {
               </li>
               <li>
                 <Link href="/schedule" className="text-gray-300 hover:text-yellow-400 transition-colors text-sm">
-                  スケジュール
+                  活動予定
                 </Link>
               </li>
               <li>

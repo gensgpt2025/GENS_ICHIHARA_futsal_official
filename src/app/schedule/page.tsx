@@ -11,7 +11,7 @@ export default async function SchedulePage() {
     <div className="min-h-screen bg-black">
       <div className="max-w-7xl mx-auto px-4 py-10">
         <header className="mb-8">
-          <h1 className="text-3xl font-bold gold-gradient font-garamond">Schedule</h1>
+          <h1 className="text-3xl font-bold gold-gradient font-garamond">活動予定</h1>
           <p className="text-gray-300 mt-2 font-garamond">GENS ICHIHARA の今後の予定</p>
         </header>
 

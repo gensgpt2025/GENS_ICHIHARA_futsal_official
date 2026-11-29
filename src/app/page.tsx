@@ -1,55 +1,71 @@
-import React from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
+import { ArrowRight, CalendarDays, MapPin } from 'lucide-react'
 import SmartphoneVideoPlayer from '@/components/SmartphoneVideoPlayer'
+import { getSchedule } from '@/lib/content/schedule'
+import { nextOfficialMatch } from '@/lib/nextOfficialMatch'
 
-export default function Home() {
+export const revalidate = 300
+
+const matchDate = new Intl.DateTimeFormat('ja-JP', {
+  month: 'long', day: 'numeric', weekday: 'short', timeZone: 'Asia/Tokyo',
+})
+
+export default async function Home() {
+  const match = nextOfficialMatch(await getSchedule())
+
   return (
-    <div className="bg-black cyber-grid">
-      {/* ヒーローセクション */}
-      <section className="relative flex items-start justify-center overflow-hidden pt-0 pb-20">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-black"></div>
-        
-        <div className="relative z-40 text-center px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
-          <div className="mb-8">
-            {/* ロゴとタイトルを重ねる */}
-            <div className="relative mb-4 flex justify-center">
-              <div className="w-[36rem] h-[36rem] sm:w-[48rem] sm:h-[48rem] lg:w-[60rem] lg:h-[60rem] flex items-start justify-center">
-                <Image
-                  src="/logo-gens-final.svg"
-                  alt="GENS ICHIHARA Logo"
-                  width={960}
-                  height={960}
-                  className="w-full h-full object-contain filter drop-shadow-2xl"
-                  priority
-                />
-                {/* ロゴの上限から48px下にタイトル配置 */}
-                <div className="absolute top-12 inset-x-0 z-50">
-                  <h1 className="font-garamond font-black text-4xl sm:text-6xl lg:text-7xl mb-2">
-                    <span className="text-gold-glow">
-                      GENS ICHIHARA
-                    </span>
-                  </h1>
-                  <p className="font-garamond font-bold text-2xl sm:text-3xl lg:text-4xl text-yellow-400">
-                    Futsal Official Website
-                  </p>
-                </div>
-                {/* ロゴの最下部にテキスト配置 */}
-                <div className="absolute bottom-15 inset-x-0 z-50">
-                  <p className="font-garamond text-2xl sm:text-3xl lg:text-5xl text-gray-300 leading-relaxed text-center">
-                    Switch Zero, Fight Hard.<br />
-                    - 0秒切替 ・ 最強球際 -
-                  </p>
-                </div>
+    <div className="bg-black">
+      <section aria-labelledby="club-name" className="border-b border-amber-300/20 bg-[radial-gradient(ellipse_at_75%_45%,#242014_0%,#12120f_38%,#080909_75%)]">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-8 sm:gap-10 sm:px-8 lg:py-14">
+          <div>
+            <p className="mb-3 text-xs font-semibold text-amber-300 sm:text-sm">フットサル公式サイト</p>
+            <h1 id="club-name" className="font-garamond text-[clamp(2.4rem,8vw,6rem)] leading-[0.86] font-bold tracking-tight text-stone-50">
+              GENS<br />ICHIHARA
+            </h1>
+            <p className="mt-4 font-garamond text-base italic text-stone-200 sm:text-2xl">Switch Zero, Fight Hard.</p>
+            <p className="mt-1 text-xs text-stone-400 sm:text-sm">0秒切替・最強球際</p>
+          </div>
+          <Image src="/logo-gens-final.svg" alt="GENS ICHIHARAのエンブレム" width={384} height={384} priority
+            className="aspect-square w-[34%] max-w-80 object-cover" />
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-5 pt-6 pb-12 sm:px-8 sm:pt-10 lg:pb-20">
+        <section aria-labelledby="next-match" className="border-l-4 border-amber-400 bg-[#161715] px-5 py-5 sm:px-8 sm:py-7">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h2 id="next-match" className="text-sm font-bold text-amber-300">次の公式戦</h2>
+            <Link href="/matches" className="inline-flex min-h-9 items-center gap-2 text-sm text-stone-300 underline-offset-4 hover:underline">
+              試合予定・結果 <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          {match ? (
+            <div className="mt-3 grid items-end gap-4 md:grid-cols-[1fr_auto]">
+              <div>
+                <p className="text-xs text-stone-400">{match.competition || match.title}</p>
+                <p className="mt-1 break-words text-2xl font-bold text-stone-50 sm:text-4xl">
+                  {match.opponent ? <><span className="mr-2 font-garamond text-lg italic text-amber-300">vs</span>{match.opponent}</> : '対戦相手未定'}
+                </p>
+              </div>
+              <div className="space-y-2 text-sm text-stone-300">
+                <p className="flex items-center gap-2"><CalendarDays size={16} aria-hidden="true" />
+                  <time dateTime={match.date}>{matchDate.format(new Date(match.date + 'T12:00:00+09:00'))}</time>
+                  {match.start ? match.start + ' キックオフ' : '時間未定'}
+                </p>
+                <p className="flex items-center gap-2"><MapPin size={16} aria-hidden="true" />{match.location || '会場未定'}</p>
               </div>
             </div>
-          </div>
-
-        </div>
-
-        {/* 背景エフェクト */}
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-white/20 rounded-full blur-3xl animate-pulse-gold"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-white/20 rounded-full blur-3xl animate-pulse-gold" style={{animationDelay: '1s'}}></div>
-      </section>
+          ) : <p className="mt-3 text-stone-200">次の公式戦は、日程が決まり次第お知らせします。</p>}
+        </section>
+        <nav aria-label="チームへの申し込み" className="mt-3 grid gap-3 sm:grid-cols-2">
+          <Link href="/contact?category=practice#inquiry" className="flex items-center justify-between gap-3 bg-amber-300 px-5 py-4 font-semibold text-black hover:bg-amber-200">
+            練習に参加したい <ArrowRight size={19} aria-hidden="true" />
+          </Link>
+          <Link href="/contact?category=match#inquiry" className="flex items-center justify-between gap-3 border border-stone-600 px-5 py-4 font-semibold text-stone-100 hover:border-amber-300">
+            練習試合を申し込みたい <ArrowRight size={19} aria-hidden="true" />
+          </Link>
+        </nav>
+      </div>
 
       {/* チーム紹介セクション */}
       <section className="pt-0 pb-10 px-4 sm:px-6 lg:px-8 relative">

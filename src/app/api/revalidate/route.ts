@@ -11,12 +11,8 @@ export async function POST(req: NextRequest) {
     }
 
     const path = searchParams.get('path')
-    if (path) {
-      revalidatePath(path)
-      return NextResponse.json({ ok: true, revalidated: [path] })
-    }
-    // default: refresh key pages
-    const targets = ['/schedule', '/team', '/matches']
+    const targets = path ? [path] : ['/', '/schedule', '/team', '/matches']
+    if (path === '/schedule' || path === '/matches') targets.push('/')
     targets.forEach((p) => revalidatePath(p))
     return NextResponse.json({ ok: true, revalidated: targets })
   } catch (e) {
