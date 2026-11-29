@@ -19,7 +19,7 @@ export default async function Home() {
       <section aria-labelledby="club-name" className="border-b border-amber-300/20 bg-[radial-gradient(ellipse_at_75%_45%,#242014_0%,#12120f_38%,#080909_75%)]">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-5 py-8 sm:gap-10 sm:px-8 lg:py-14">
           <div>
-            <p className="mb-3 text-xs font-semibold text-amber-300 sm:text-sm">フットサル公式サイト</p>
+            <p className="mb-3 text-xs font-semibold text-amber-300 sm:text-sm">FUTSAL CLUB</p>
             <h1 id="club-name" className="font-garamond text-[clamp(2.4rem,8vw,6rem)] leading-[0.86] font-bold tracking-tight text-stone-50">
               GENS<br />ICHIHARA
             </h1>
