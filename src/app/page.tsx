@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, CalendarDays, MapPin } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import SmartphoneVideoPlayer from '@/components/SmartphoneVideoPlayer'
 import { getSchedule } from '@/lib/content/schedule'
 import { nextOfficialMatch } from '@/lib/nextOfficialMatch'
@@ -8,11 +8,15 @@ import { nextOfficialMatch } from '@/lib/nextOfficialMatch'
 export const revalidate = 300
 
 const matchDate = new Intl.DateTimeFormat('ja-JP', {
-  month: 'long', day: 'numeric', weekday: 'short', timeZone: 'Asia/Tokyo',
+  month: 'numeric', day: 'numeric', timeZone: 'Asia/Tokyo',
+})
+const matchWeekday = new Intl.DateTimeFormat('ja-JP', {
+  weekday: 'long', timeZone: 'Asia/Tokyo',
 })
 
 export default async function Home() {
   const match = nextOfficialMatch(await getSchedule())
+  const matchDay = match ? Date.parse(match.date + 'T12:00:00+09:00') : undefined
 
   return (
     <div className="bg-black">
@@ -31,32 +35,40 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-5 pt-6 pb-12 sm:px-8 sm:pt-10 lg:pb-20">
-        <section aria-labelledby="next-match" className="border-l-4 border-amber-400 bg-[#161715] px-5 py-5 sm:px-8 sm:py-7">
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-            <h2 id="next-match" className="text-sm font-bold text-amber-300">次の公式戦</h2>
-            <Link href="/matches" className="inline-flex min-h-9 items-center gap-2 text-sm text-stone-300 underline-offset-4 hover:underline">
+      <section aria-labelledby="next-match" className="border-t-2 border-[#a78a53] bg-[#eeeee5] text-[#171812]">
+        <div className="mx-auto max-w-6xl px-5 pt-2 pb-5 sm:px-8 sm:pt-3 sm:pb-7">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-[#bcbdb1]">
+            <h2 id="next-match" className="text-sm font-bold">次の公式戦</h2>
+            <Link href="/matches" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2">
               試合予定・結果 <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
           {match ? (
-            <div className="mt-3 grid items-end gap-4 md:grid-cols-[1fr_auto]">
-              <div>
-                <p className="text-xs text-stone-400">{match.competition || match.title}</p>
-                <p className="mt-1 break-words text-2xl font-bold text-stone-50 sm:text-4xl">
-                  {match.opponent ? <><span className="mr-2 font-garamond text-lg italic text-amber-300">vs</span>{match.opponent}</> : '対戦相手未定'}
+            <div className="mt-4 grid items-center gap-4 md:grid-cols-[auto_minmax(0,1fr)] md:gap-8">
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 md:block">
+                <time dateTime={match.date} className="text-5xl leading-none font-bold tracking-tighter tabular-nums md:text-7xl">
+                  {matchDate.format(matchDay)}
+                </time>
+                <p className="flex flex-wrap gap-x-2 text-sm font-semibold md:mt-2">
+                  <span>{matchWeekday.format(matchDay)}</span>
+                  <span>{match.start ? match.start + ' キックオフ' : '時間未定'}</span>
                 </p>
               </div>
-              <div className="space-y-2 text-sm text-stone-300">
-                <p className="flex items-center gap-2"><CalendarDays size={16} aria-hidden="true" />
-                  <time dateTime={match.date}>{matchDate.format(new Date(match.date + 'T12:00:00+09:00'))}</time>
-                  {match.start ? match.start + ' キックオフ' : '時間未定'}
-                </p>
-                <p className="flex items-center gap-2"><MapPin size={16} aria-hidden="true" />{match.location || '会場未定'}</p>
+              <div className="min-w-0 md:border-l md:border-[#bcbdb1] md:pl-8 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,auto)] lg:items-end lg:gap-x-6">
+                <div>
+                  <p className="text-xs font-medium text-stone-600">{match.competition || match.title}</p>
+                  <p className="mt-1 text-2xl leading-tight font-bold tracking-tight wrap-anywhere sm:text-3xl">
+                    {match.opponent ? <><span className="mr-2 text-base italic text-[#6b603f]">vs</span>{match.opponent}</> : '対戦相手未定'}
+                  </p>
+                </div>
+                <p className="mt-1 text-sm text-stone-600 lg:max-w-64 lg:text-right">{match.location || '会場未定'}</p>
               </div>
             </div>
-          ) : <p className="mt-3 text-stone-200">次の公式戦は、日程が決まり次第お知らせします。</p>}
-        </section>
+          ) : <p className="mt-4 text-stone-700">次の公式戦は、日程が決まり次第お知らせします。</p>}
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-5 pb-12 sm:px-8 lg:pb-20">
         <nav aria-label="チームへの申し込み" className="mt-3 grid gap-3 sm:grid-cols-2">
           <Link href="/contact?category=practice#inquiry" className="flex items-center justify-between gap-3 bg-amber-300 px-5 py-4 font-semibold text-black hover:bg-amber-200">
             練習に参加したい <ArrowRight size={19} aria-hidden="true" />
